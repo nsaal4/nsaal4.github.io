@@ -1,0 +1,64 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { site } from "@/data/portfolio";
+---
+
+<BaseLayout
+  title={`Page Not Found | ${site.author}`}
+  description="The page you requested could not be found."
+  noindex={true}
+>
+  <section class="not-found">
+    <div class="container">
+      <div class="not-found-inner">
+        <p class="section-eyebrow">Error 404</p>
+        <h1 id="main-content" class="not-found-title" tabindex="-1">
+          Page not found
+        </h1>
+        <p class="not-found-copy">
+          The page you&apos;re looking for doesn&apos;t exist or may have been
+          moved.
+        </p>
+        <div class="not-found-actions">
+          <a class="btn btn-primary" href="/">
+            Return home
+          </a>
+          <a class="btn btn-secondary" href="/#projects">
+            Browse projects
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-block: clamp(4.5rem, 12vw, 8rem);
+  }
+
+  .not-found-inner {
+    display: grid;
+    gap: var(--space-4);
+    max-inline-size: 38rem;
+    margin-inline: 0;
+  }
+
+  .not-found-title {
+    font-size: var(--text-hero);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .not-found-copy {
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+  }
+
+  .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-block-start: var(--space-2);
+  }
+</style>
