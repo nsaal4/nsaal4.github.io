@@ -6,30 +6,10 @@ interface Props {
 const { email } = Astro.props;
 ---
 
-<div class="contact-actions">
-  <a class="btn btn-primary" href={`mailto:${email}`}>
-    Send email
-  </a>
-  <button class="btn btn-secondary" type="button" data-copy-email={email}>
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-    </svg>
-    <span>Copy email</span>
-    <span class="email-chip mono" aria-hidden="true">
-      {email}
-    </span>
+<span class="copy-email-inline">
+  <a href={`mailto:${email}`}>{email}</a>
+  <button class="text-button" type="button" data-copy-email={email}>
+    Copy
   </button>
   <span
     class="copy-status mono"
@@ -37,18 +17,21 @@ const { email } = Astro.props;
     aria-live="polite"
     data-copy-status
   ></span>
-</div>
+</span>
 
 <script>
-  const copyButton =
-    document.querySelector<HTMLButtonElement>("[data-copy-email]");
-  const statusEl = document.querySelector<HTMLElement>("[data-copy-status]");
+  const copyButtons =
+    document.querySelectorAll<HTMLButtonElement>("[data-copy-email]");
 
-  if (copyButton && statusEl) {
+  copyButtons.forEach((button) => {
+    const wrapper = button.closest(".copy-email-inline");
+    const statusEl = wrapper?.querySelector<HTMLElement>("[data-copy-status]");
+    if (!statusEl) return;
+
     let resetTimer: number | undefined;
 
-    copyButton.addEventListener("click", async () => {
-      const email = copyButton.getAttribute("data-copy-email");
+    button.addEventListener("click", async () => {
+      const email = button.getAttribute("data-copy-email");
       if (!email) return;
 
       let copied = false;
@@ -62,44 +45,32 @@ const { email } = Astro.props;
         }
       }
 
-      statusEl.textContent = copied
-        ? `Copied ${email}`
-        : `Email address: ${email}`;
+      statusEl.textContent = copied ? "Copied" : email;
       statusEl.dataset.state = copied ? "ok" : "fallback";
 
       window.clearTimeout(resetTimer);
       resetTimer = window.setTimeout(() => {
         statusEl.textContent = "";
         delete statusEl.dataset.state;
-      }, 4000);
+      }, 3000);
     });
-  }
+  });
 </script>
 
 <style>
-  .contact-actions {
-    display: flex;
+  .copy-email-inline {
+    display: inline-flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: baseline;
     gap: var(--space-3);
-  }
-
-  .email-chip {
-    font-size: var(--text-xs);
-    font-weight: 500;
-    color: var(--text-muted);
-    padding-inline-start: var(--space-2);
-    border-inline-start: 1px solid var(--border-subtle);
   }
 
   .copy-status {
     font-size: var(--text-xs);
-    color: var(--text-secondary);
-    min-block-size: 1.25em;
+    color: var(--text-muted);
   }
 
   .copy-status[data-state="ok"] {
-    color: var(--status-ok);
-    font-weight: 600;
+    color: var(--accent);
   }
 </style>

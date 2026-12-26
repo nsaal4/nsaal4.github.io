@@ -1,74 +1,36 @@
 ---
-import { site, socialLinks } from "@/data/portfolio";
+import { site } from "@/data/portfolio";
 
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-  <div class="container footer-inner">
-    <p class="copyright mono">
-      © {year} {site.author}
+  <div class="column footer-row">
+    <p class="footer-meta mono">
+      &copy; {year} {site.author}
     </p>
-
-    <ul class="footer-links" role="list">
-      {socialLinks.map((link) => (
-        <li>
-          <a
-            href={link.href}
-            target={link.href.startsWith("https://") ? "_blank" : undefined}
-            rel={
-              link.href.startsWith("https://")
-                ? "noopener noreferrer"
-                : undefined
-            }
-          >
-            {link.label}
-          </a>
-        </li>
-      ))}
-      <li>
-        <a href="#top">Back to top</a>
-      </li>
-    </ul>
+    <a class="footer-top mono" href="#top">
+      Top
+    </a>
   </div>
 </footer>
 
 <style>
   .site-footer {
+    padding-block: var(--space-6) var(--space-8);
     border-block-start: 1px solid var(--border-subtle);
-    padding-block: var(--space-6);
-    background-color: var(--surface-page);
   }
 
-  .footer-inner {
+  .footer-row {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
   }
 
-  .copyright {
+  .footer-meta,
+  .footer-top {
     font-size: var(--text-xs);
     color: var(--text-muted);
-  }
-
-  .footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-4);
-    list-style: none;
-    padding: 0;
-  }
-
-  .footer-links a {
-    font-size: var(--text-sm);
-    color: var(--text-secondary);
-    text-decoration: none;
-  }
-
-  .footer-links a:hover {
-    color: var(--text-primary);
-    text-decoration: underline;
   }
 </style>

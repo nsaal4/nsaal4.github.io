@@ -1,19 +1,30 @@
-export interface NavLink {
-  label: string;
-  href: string;
+export interface ExperienceItem {
+  period: string;
+  role: string;
+  organization: string;
+  location: string;
+  summary: string;
 }
 
-export interface Project {
+export interface EducationItem {
+  period: string;
+  credential: string;
+  institution: string;
+}
+
+export interface FocusArea {
   title: string;
-  year: string;
   summary: string;
-  tags: string[];
-  liveUrl?: string;
-  repoUrl?: string;
+}
+
+export interface CertificationItem {
+  date: string;
+  name: string;
+  issuer: string;
 }
 
 export interface SkillGroup {
-  category: string;
+  label: string;
   items: string[];
 }
 
@@ -24,133 +35,124 @@ export interface SocialLink {
 }
 
 export const site = {
-  title: "Nour Abeid | Portfolio",
+  title: "Nour Abeid",
   author: "Nour Abeid",
   handle: "nsaal4",
-  role: "Software Engineer",
-  eyebrow: "Available for selected projects & collaborations",
-  tagline:
-    "Building fast, reliable software and clean interfaces for the modern web.",
+  role: "ICT Officer",
+  location: "Dar es Salaam, Tanzania",
   description:
-    "Personal portfolio of Nour Abeid — software engineer focused on web architecture, clean interfaces, and dependable systems.",
+    "Nour Abeid is an ICT Officer in Dar es Salaam, Tanzania, working with Elastic Stack, Apache Kafka, Python, and data science.",
   url: "https://nsaal4.github.io",
   ogImage: "/og-image.png",
-  // Replace with your real email address before publishing.
-  email: "nour@example.com",
-  // Drop your PDF at public/resume.pdf or point this to an external URL.
-  // Set to null to hide the Resume button in the hero.
-  resumeUrl: "/resume.pdf" as string | null,
-  location: "Remote / Worldwide",
+  email: "nourabeid04@gmail.com",
 };
 
-export const navLinks: NavLink[] = [
-  { label: "About", href: "/#about" },
-  { label: "Projects", href: "/#projects" },
-  { label: "Skills", href: "/#skills" },
-  { label: "Contact", href: "/#contact" },
+export const introParagraphs: string[] = [
+  "I work as an ICT Officer at the Tanzania Revenue Authority in Dar es Salaam. Most of my time goes into Elastic Stack, Apache Kafka, Python, and data science.",
+  "I studied Computer Science at the University of Dar es Salaam after doing Physics, Chemistry, and Mathematics in high school. I enjoy working with large datasets, event streaming, and practical tools that turn raw data into clear answers.",
 ];
 
-export const about = {
-  paragraphs: [
-    "I'm Nour Abeid, a software engineer who cares about clear architecture, crisp user interfaces, and maintainable systems. This starter bio is ready to be tailored to your background, specialties, and engineering story.",
-    "I enjoy working across the full stack—from accessible, low-overhead web frontends to resilient APIs, automation, and developer tooling—keeping complexity low and performance high.",
-  ],
-  highlights: [
-    {
-      label: "Focus",
-      value: "Web architecture, frontend craft, and reliable backend services",
-    },
-    {
-      label: "Principles",
-      value: "Semantic markup, measurable performance, and simple abstractions",
-    },
-    {
-      label: "Location",
-      value: site.location,
-    },
-  ],
-};
+export const experience: ExperienceItem[] = [
+  {
+    period: "2022 to Present",
+    role: "ICT Officer",
+    organization: "Tanzania Revenue Authority (TRA)",
+    location: "Dar es Salaam",
+    summary:
+      "Working on data systems, event streaming, search infrastructure, and internal analytics tools.",
+  },
+];
 
-// Placeholder starter projects — replace titles, summaries, tags, and URLs in src/data/portfolio.ts.
-export const projects: Project[] = [
+export const focusAreas: FocusArea[] = [
   {
-    title: "Atlas Telemetry Dashboard",
-    year: "2026",
+    title: "Elastic Stack (ELK)",
     summary:
-      "Placeholder project: Real-time service health and latency monitor featuring keyboard-first filtering, low-latency streaming updates, and accessible data visualizations.",
-    tags: ["TypeScript", "Astro", "WebSockets", "CSS"],
-    liveUrl: "https://nsaal4.github.io",
-    repoUrl: "https://github.com/nsaal4",
+      "Indexing, searching, and exploring large operational and log datasets.",
   },
   {
-    title: "Meridian CLI & Task Runner",
-    year: "2025",
+    title: "Apache Kafka",
     summary:
-      "Placeholder project: Zero-dependency command-line workspace orchestrator that caches deterministic build graphs and cuts CI execution time across monorepos.",
-    tags: ["Node.js", "TypeScript", "CLI", "GitHub Actions"],
-    repoUrl: "https://github.com/nsaal4",
+      "Building dependable event streams and data pipelines between services.",
   },
   {
-    title: "Kestrel Design Tokens",
-    year: "2025",
+    title: "Data Science",
     summary:
-      "Placeholder project: Lightweight, WCAG-verified OKLCH token library and vanilla CSS component kit built with cascade layers and native browser primitives.",
-    tags: ["CSS", "OKLCH", "Accessibility", "Design Systems"],
-    liveUrl: "https://nsaal4.github.io",
-    repoUrl: "https://github.com/nsaal4",
+      "Analyzing data and building practical machine learning workflows with Python and Oracle Cloud.",
+  },
+];
+
+export const education: EducationItem[] = [
+  {
+    period: "2017 to 2020",
+    credential: "BSc in Computer Science",
+    institution: "University of Dar es Salaam (UDSM)",
+  },
+  {
+    period: "2013 to 2015",
+    credential: "Advanced Level (PCM)",
+    institution: "Tusiime High School",
+  },
+];
+
+export const certifications: CertificationItem[] = [
+  {
+    date: "Oct 2025",
+    name: "OCI 2025 Certified Data Science Professional",
+    issuer: "Oracle",
+  },
+  {
+    date: "Oct 2025",
+    name: "OCI 2025 Certified AI Foundations Associate",
+    issuer: "Oracle",
+  },
+  {
+    date: "Oct 2025",
+    name: "OCI 2025 Certified Foundations Associate",
+    issuer: "Oracle",
+  },
+  {
+    date: "Dec 2021",
+    name: "HCIA Big Data Course",
+    issuer: "Huawei",
+  },
+  {
+    date: "Sep 2021",
+    name: "Big Data Analytics Course",
+    issuer: "ICT Commission Tanzania",
+  },
+  {
+    date: "Sep 2019",
+    name: "Machine Learning Course",
+    issuer: "dLab Tanzania",
   },
 ];
 
 export const skillGroups: SkillGroup[] = [
   {
-    category: "Languages",
+    label: "Data and streaming",
     items: [
-      "TypeScript",
-      "JavaScript (ESNext)",
-      "HTML5",
-      "Modern CSS",
-      "Python",
-      "SQL",
+      "Elastic Stack (ELK)",
+      "Apache Kafka",
+      "Big Data Analytics",
+      "Machine Learning",
+      "Oracle Cloud (OCI)",
     ],
   },
   {
-    category: "Web & Frontend",
-    items: [
-      "Astro",
-      "React",
-      "Semantic HTML & WCAG AA",
-      "Design Systems",
-      "Core Web Vitals",
-      "Responsive Architecture",
-    ],
-  },
-  {
-    category: "Backend & Tooling",
-    items: [
-      "Node.js",
-      "REST & GraphQL APIs",
-      "PostgreSQL",
-      "Git & GitHub Actions",
-      "Docker",
-      "Automated Testing",
-    ],
+    label: "Code and systems",
+    items: ["Python", "T-SQL", "NoSQL", "Linux"],
   },
 ];
 
 export const socialLinks: SocialLink[] = [
   {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/nourabeid",
+    handle: "in/nourabeid",
+  },
+  {
     label: "GitHub",
     href: "https://github.com/nsaal4",
     handle: "@nsaal4",
-  },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com",
-    handle: "linkedin.com/in/your-handle",
-  },
-  {
-    label: "Email",
-    href: `mailto:${site.email}`,
-    handle: site.email,
   },
 ];

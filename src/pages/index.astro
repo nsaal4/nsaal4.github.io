@@ -1,10 +1,12 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import ProjectCard from "@/components/ProjectCard.astro";
 import CopyEmail from "@/components/CopyEmail.astro";
 import {
-  about,
-  projects,
+  certifications,
+  education,
+  experience,
+  focusAreas,
+  introParagraphs,
   site,
   skillGroups,
   socialLinks,
@@ -12,131 +14,132 @@ import {
 ---
 
 <BaseLayout includePersonSchema={true}>
-  <section class="hero">
-    <div class="container">
-      <div class="hero-inner">
-        <p class="hero-eyebrow mono">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>{site.eyebrow}</span>
-        </p>
+  <section class="intro">
+    <div class="column intro-inner">
+      <p class="location mono">{site.location}</p>
+      <h1 id="main-content" class="name" tabindex="-1">
+        {site.author}
+      </h1>
 
-        <h1 id="main-content" class="hero-title" tabindex="-1">
-          Hey, I&apos;m {site.author}.
-        </h1>
-
-        <p class="hero-tagline">{site.tagline}</p>
-
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#projects">
-            View projects
-          </a>
-          {site.resumeUrl && (
-            <a class="btn btn-secondary" href={site.resumeUrl}>
-              Resume
-            </a>
-          )}
-          <a class="btn btn-ghost" href="#contact">
-            Get in touch
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="about" class="section">
-    <div class="container">
-      <div class="section-header">
-        <p class="section-eyebrow">01 / About</p>
-        <h2 class="section-title">About</h2>
-      </div>
-
-      <div class="about-grid">
-        <div class="about-copy">
-          {about.paragraphs.map((paragraph) => (
-            <p>{paragraph}</p>
-          ))}
-        </div>
-
-        <dl class="about-meta">
-          {about.highlights.map((item) => (
-            <div class="meta-row">
-              <dt class="mono">{item.label}</dt>
-              <dd>{item.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <section id="projects" class="section">
-    <div class="container">
-      <div class="section-header">
-        <p class="section-eyebrow">02 / Projects</p>
-        <h2 class="section-title">Featured Projects</h2>
-      </div>
-
-      <div class="projects-grid">
-        {projects.map((project) => (
-          <ProjectCard project={project} />
+      <div class="intro-copy">
+        {introParagraphs.map((paragraph) => (
+          <p>{paragraph}</p>
         ))}
       </div>
+
+      <ul class="quick-links" role="list">
+        <li>
+          <a href={`mailto:${site.email}`}>Email</a>
+        </li>
+        {socialLinks.map((link) => (
+          <li>
+            <a href={link.href} target="_blank" rel="noopener noreferrer">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
-  <section id="skills" class="section">
-    <div class="container">
-      <div class="section-header">
-        <p class="section-eyebrow">03 / Skills</p>
-        <h2 class="section-title">Skills &amp; Tooling</h2>
-      </div>
+  <section id="work" class="section">
+    <div class="column">
+      <h2 class="section-heading">Work</h2>
+      <ul class="entry-list" role="list">
+        {experience.map((item) => (
+          <li class="entry-row">
+            <span class="entry-date mono">{item.period}</span>
+            <div class="entry-body">
+              <h3 class="entry-title">{item.role}</h3>
+              <p class="entry-org">
+                {item.organization}, {item.location}
+              </p>
+              <p class="entry-summary">{item.summary}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 
-      <div class="skills-grid">
-        {skillGroups.map((group) => (
-          <div class="skill-card">
-            <h3 class="skill-category">{group.category}</h3>
-            <ul class="skill-list" role="list">
-              {group.items.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
+  <section id="focus" class="section">
+    <div class="column">
+      <h2 class="section-heading">Focus</h2>
+      <dl class="focus-list">
+        {focusAreas.map((area) => (
+          <div class="entry-row">
+            <dt class="entry-label">{area.title}</dt>
+            <dd class="entry-summary">{area.summary}</dd>
           </div>
         ))}
-      </div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="education" class="section">
+    <div class="column">
+      <h2 class="section-heading">Education</h2>
+      <ul class="entry-list" role="list">
+        {education.map((item) => (
+          <li class="entry-row">
+            <span class="entry-date mono">{item.period}</span>
+            <div class="entry-body">
+              <h3 class="entry-title">{item.credential}</h3>
+              <p class="entry-org">{item.institution}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="certifications" class="section">
+    <div class="column">
+      <h2 class="section-heading">Certifications</h2>
+      <ul class="entry-list" role="list">
+        {certifications.map((cert) => (
+          <li class="entry-row">
+            <span class="entry-date mono">{cert.date}</span>
+            <div class="entry-body">
+              <h3 class="entry-title">{cert.name}</h3>
+              <p class="entry-org">{cert.issuer}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="tools" class="section">
+    <div class="column">
+      <h2 class="section-heading">Tools</h2>
+      <dl class="focus-list">
+        {skillGroups.map((group) => (
+          <div class="entry-row">
+            <dt class="entry-label">{group.label}</dt>
+            <dd class="entry-summary">{group.items.join(", ")}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   </section>
 
   <section id="contact" class="section">
-    <div class="container">
-      <div class="section-header">
-        <p class="section-eyebrow">04 / Contact</p>
-        <h2 class="section-title">Get in Touch</h2>
-      </div>
+    <div class="column contact-inner">
+      <h2 class="section-heading">Contact</h2>
+      <p class="contact-copy">
+        If you want to talk about data systems, engineering work, or just say
+        hello, feel free to send an email or connect on LinkedIn.
+      </p>
 
-      <div class="contact-card">
-        <p class="contact-intro">
-          Interested in working together, discussing an engineering role, or
-          talking through an idea? Reach out directly by email or connect on
-          GitHub and LinkedIn.
-        </p>
-
+      <div class="contact-links">
         <CopyEmail email={site.email} />
-
-        <ul class="social-grid" role="list">
+        <ul class="quick-links" role="list">
           {socialLinks.map((link) => (
             <li>
-              <a
-                class="social-link"
-                href={link.href}
-                target={link.href.startsWith("https://") ? "_blank" : undefined}
-                rel={
-                  link.href.startsWith("https://")
-                    ? "noopener noreferrer"
-                    : undefined
-                }
-              >
-                <span class="social-label">{link.label}</span>
-                <span class="social-handle mono">{link.handle}</span>
+              <a href={link.href} target="_blank" rel="noopener noreferrer">
+                {link.label}
+                <span class="handle mono"> ({link.handle})</span>
               </a>
             </li>
           ))}
@@ -147,228 +150,128 @@ import {
 </BaseLayout>
 
 <style>
-  .hero {
-    padding-block: clamp(3.5rem, 8vw, 6.5rem) var(--space-10);
+  .intro {
+    padding-block: var(--space-6) var(--space-8);
   }
 
-  .hero-inner {
+  .intro-inner {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .location {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .name {
+    font-size: var(--text-title);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  .intro-copy {
+    display: grid;
+    gap: var(--space-3);
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+    max-inline-size: 58ch;
+  }
+
+  .quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    list-style: none;
+    padding: 0;
+    margin-block-start: var(--space-2);
+    font-size: var(--text-sm);
+  }
+
+  .entry-list,
+  .focus-list {
     display: grid;
     gap: var(--space-5);
-    max-inline-size: 46rem;
-    margin-inline: 0;
+    list-style: none;
+    padding: 0;
   }
 
-  .hero-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    justify-self: start;
-    padding-block: 0.3rem;
-    padding-inline: 0.75rem;
+  .entry-row {
+    display: grid;
+    gap: var(--space-1) var(--space-5);
+    grid-template-columns: 1fr;
+    align-items: baseline;
+  }
+
+  @media (min-width: 36rem) {
+    .entry-row {
+      grid-template-columns: 10.5rem 1fr;
+    }
+  }
+
+  .entry-date {
     font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .entry-label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .entry-body {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .entry-title {
+    font-size: var(--text-base);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .entry-org {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  .entry-summary {
+    font-size: var(--text-sm);
     color: var(--text-secondary);
-    background-color: var(--surface-subtle);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-full);
+    margin-block-start: var(--space-1);
   }
 
-  .status-dot {
-    inline-size: 0.5rem;
-    block-size: 0.5rem;
-    border-radius: var(--radius-full);
-    background-color: var(--status-ok);
-    flex-shrink: 0;
+  .focus-list .entry-summary {
+    margin-block-start: 0;
   }
 
-  .hero-title {
-    font-size: var(--text-hero);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.08;
+  .contact-inner {
+    display: grid;
+    gap: var(--space-4);
   }
 
-  .hero-tagline {
-    font-size: var(--text-lg);
+  .contact-inner .section-heading {
+    margin-block-end: 0;
+  }
+
+  .contact-copy {
     color: var(--text-secondary);
     max-inline-size: 56ch;
   }
 
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3);
-    margin-block-start: var(--space-2);
-  }
-
-  /* About */
-  .about-grid {
-    display: grid;
-    gap: var(--space-6);
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-    align-items: start;
-  }
-
-  .about-copy {
-    display: grid;
-    gap: var(--space-4);
-    color: var(--text-secondary);
-    max-inline-size: 62ch;
-  }
-
-  .about-meta {
-    display: grid;
-    gap: var(--space-4);
-    padding: var(--space-5);
-    background-color: var(--surface-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-  }
-
-  .meta-row {
-    display: grid;
-    gap: var(--space-1);
-    padding-block-end: var(--space-3);
-    border-block-end: 1px solid var(--border-subtle);
-  }
-
-  .meta-row:last-child {
-    padding-block-end: 0;
-    border-block-end: 0;
-  }
-
-  .meta-row dt {
-    font-size: var(--text-xs);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--text-muted);
-  }
-
-  .meta-row dd {
-    font-size: var(--text-sm);
-    color: var(--text-primary);
-  }
-
-  /* Projects */
-  .projects-grid {
-    display: grid;
-    gap: var(--space-5);
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-  }
-
-  /* Skills */
-  .skills-grid {
-    display: grid;
-    gap: var(--space-5);
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  }
-
-  .skill-card {
+  .contact-links {
     display: grid;
     gap: var(--space-3);
-    align-content: start;
-    padding: var(--space-5);
-    background-color: var(--surface-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-  }
-
-  .skill-category {
-    font-size: var(--text-base);
-    font-weight: 700;
-    padding-block-end: var(--space-2);
-    border-block-end: 1px solid var(--border-subtle);
-  }
-
-  .skill-list {
-    display: grid;
-    gap: var(--space-2);
-    list-style: none;
-    padding: 0;
     font-size: var(--text-sm);
-    color: var(--text-secondary);
   }
 
-  .skill-list li {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
+  .contact-links .quick-links {
+    margin-block-start: 0;
   }
 
-  .skill-list li::before {
-    content: "";
-    inline-size: 0.35rem;
-    block-size: 0.35rem;
-    border-radius: var(--radius-full);
-    background-color: var(--accent);
-    flex-shrink: 0;
-  }
-
-  /* Contact */
-  .contact-card {
-    display: grid;
-    gap: var(--space-5);
-    padding: var(--space-6);
-    background-color: var(--surface-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-  }
-
-  .contact-intro {
-    color: var(--text-secondary);
-    max-inline-size: 60ch;
-  }
-
-  .social-grid {
-    display: grid;
-    gap: var(--space-3);
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-    list-style: none;
-    padding: 0;
-    padding-block-start: var(--space-4);
-    border-block-start: 1px solid var(--border-subtle);
-  }
-
-  .social-link {
-    display: grid;
-    gap: var(--space-1);
-    padding: var(--space-3);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    background-color: var(--surface-subtle);
-    text-decoration: none;
-    transition: border-color 150ms ease;
-  }
-
-  .social-link:hover {
-    border-color: var(--border-strong);
-  }
-
-  .social-label {
-    font-size: var(--text-sm);
-    font-weight: 600;
-    color: var(--text-primary);
-  }
-
-  .social-handle {
+  .handle {
     font-size: var(--text-xs);
     color: var(--text-muted);
-    overflow-wrap: anywhere;
-  }
-
-  @media (forced-colors: active) {
-    .hero-eyebrow,
-    .about-meta,
-    .skill-card,
-    .contact-card,
-    .social-link {
-      border-color: CanvasText;
-    }
-
-    .status-dot,
-    .skill-list li::before {
-      background-color: Highlight;
-    }
   }
 </style>

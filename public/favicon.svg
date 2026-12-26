@@ -1,15 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <style>
-    .bg { fill: #0f172a; }
-    .fg { fill: #f8fafc; }
-    .accent { fill: #6366f1; }
+    .bg { fill: #1a1917; }
+    .fg { fill: #faf9f5; }
+    .dot { fill: #5f9e85; }
     @media (prefers-color-scheme: dark) {
-      .bg { fill: #f8fafc; }
-      .fg { fill: #0f172a; }
-      .accent { fill: #4f46e5; }
+      .bg { fill: #faf9f5; }
+      .fg { fill: #1a1917; }
+      .dot { fill: #2f6e57; }
     }
   </style>
   <rect class="bg" width="64" height="64" rx="14" />
-  <path class="fg" d="M16 45V19h5.6l12.2 17.6V19h5.2v26h-5.4L21.2 27.2V45H16Z" />
-  <rect class="accent" x="43" y="39" width="6" height="6" rx="1.5" />
+  <text
+    x="26"
+    y="44"
+    text-anchor="middle"
+    class="fg"
+    font-family="Georgia, Times New Roman, serif"
+    font-style="italic"
+    font-size="38"
+  >e</text>
+  <text
+    x="43"
+    y="27"
+    text-anchor="middle"
+    class="dot"
+    font-family="Georgia, Times New Roman, serif"
+    font-style="italic"
+    font-size="16"
+  >iπ</text>
 </svg>
