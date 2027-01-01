@@ -1,19 +1,31 @@
 ---
 import { site } from "@/data/portfolio";
 
-const year = new Date().getFullYear();
+const buildYear = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="column footer-row">
     <p class="footer-meta mono">
-      &copy; {year} {site.author}
+      &copy; <span data-current-year>{buildYear}</span> {site.author}
     </p>
     <a class="footer-top mono" href="#top">
       Top
     </a>
   </div>
 </footer>
+
+<script is:inline>
+  (() => {
+    const yearEl = document.querySelector("[data-current-year]");
+    if (!yearEl) return;
+    const year =
+      typeof globalThis.Temporal !== "undefined"
+        ? globalThis.Temporal.Now.plainDateISO().year
+        : new Date().getFullYear();
+    yearEl.textContent = String(year);
+  })();
+</script>
 
 <style>
   .site-footer {
